@@ -1,0 +1,340 @@
+\documentclass[11pt]{amsart}
+% Version 2 (2026-12-05), revised after review_v1.md. Programs and outputs: the repository \codeurl
+% (paths below are relative to its root).
+% Every exact number below is printed by code/flexpoly_check.py (output code/run2.log) and, independently,
+% by code/independent_check.py (output code/independent_check.log). The rigidity-matrix statement after Lemma 3
+% is printed by review/review_check.py (output review/review_check.log). Numerical ranges: code/range.log, code/diag.log.
+% The table "paper number -> program -> output" is numbers.md in the release.
+%   tectonic paper5_v2.tex
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The eight-vertex flexible polyhedron of Gallet, Grasegger, Legersky and Schicho answers a question of Alexandrov and Volokitin},pdfauthor={Kish.}}
+\emergencystretch=1.5em
+\urlstyle{same}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Pent}{\mathrm{B}_5}
+\newcommand{\Sub}{\mathrm{S}}
+\newcommand{\T}{\mathrm{T}}
+\newcommand{\B}{\mathrm{B}}
+\newcommand{\N}{\mathrm{N}}
+\newcommand{\codeurl}{\url{https://github.com/kishworlds/flexpoly-diagonals}}
+
+\title[All diagonals change in the eight-vertex flexible polyhedron]{The eight-vertex flexible polyhedron of Gallet, Grasegger, Legersk\'y and Schicho answers a question of Alexandrov and Volokitin}
+\author{Kish.}
+\address{Independent. ORCID: \href{https://orcid.org/0009-0000-6582-2054}{0009-0000-6582-2054}}
+\date{December 5, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Alexandrov and Volokitin (2024) asked whether there is a flexible polyhedron in $\R^3$, without boundary
+and without self-intersections, all of whose diagonals change length during the flex (their Problem~3).
+We observe that the answer is yes, and that an example already exists: the flexible embedded polyhedron
+with $8$ vertices constructed by Gallet, Grasegger, Legersk\'y and Schicho (2024). It has $10$ diagonals,
+and we show by an exact computation in rational arithmetic that each of them changes length along its flex.
+The polyhedron, its flex and the proof that it is embedded are theirs; our contribution is only the
+connection with Problem~3 and the verification. Because the dihedral angles at its vertex of degree~$3$ stay constant, it does not answer
+Problems~1 and~2 of the same paper.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In \cite{AV24}, a \emph{flex} of a polyhedron $P$ is a continuous family $\{P_s\}_{s\in[\alpha,\beta)}$ with
+$P_\alpha=P$, each $P_s$ combinatorially equivalent to $P$ with congruent corresponding faces and, for
+$s>\alpha$, not congruent to $P$; a \emph{diagonal} is a segment joining two vertices that is not an edge
+\cite[\S2]{AV24}. At the end of \cite{AV24}, Alexandrov and Volokitin pose:
+
+\begin{quote}
+``Problem 3. Is there a flexible polyhedron in $\R^3$, without boundary and without self-intersections, for
+which all diagonals change during the flex?''
+\end{quote}
+
+We quote the English version on arXiv; in the journal version \cite{AV24} the problem has the same number,
+and its Russian original asks explicitly that the lengths of all diagonals change. Alexandrov and Volokitin note that the Bricard octahedra have this property but have self-intersections, while the Steffen
+polyhedron, a modification of it, and the $26$-vertex polyhedron of \cite{AV24} have no self-intersections
+but each has a diagonal of constant length.
+
+In 2024 Gallet, Grasegger, Legersk\'y and Schicho \cite{GGLS} constructed a flexible polyhedron $\Sub$
+without self-intersections and with only $8$ vertices: a pentagonal bipyramid $\Pent$ with one face
+subdivided into three \cite[Theorem~4.6]{GGLS}. We show:
+
+\begin{theorem}\label{thm:main}
+Along the flex of $\Sub$ given in the proof of \cite[Theorem~4.6]{GGLS}, each of the $10$ diagonals of $\Sub$ changes length:
+its length is strictly monotone on a neighbourhood of the initial position. Hence $\Sub$, with the
+restriction of that flex to a short interval, answers Problem~3 of \cite{AV24} in the affirmative.
+\end{theorem}
+
+\subsection*{Credits and what is new}
+The polyhedron $\Sub$, its construction, the explicit parametrization of the flex, and the proof that
+$\Sub$ is embedded and flexible are due to Gallet, Grasegger, Legersk\'y and Schicho \cite{GGLS,GGLSsupp};
+Problem~3 is due to Alexandrov and Volokitin \cite{AV24}. We add only the observation that $\Sub$ answers
+Problem~3 and an exact verification that all $10$ diagonals change. That the six diagonals of $\Sub$ which are
+non-edges of $\Pent$ change is exactly the second half of the non-degeneracy condition of
+\cite[Definition~2.7]{GGLS}; \cite{GGLS} does not state that this flex is non-degenerate. The four diagonals at
+$\N$ lie outside that condition.
+
+Atlason \cite{Atl} gives a second proof that the bipyramid $\Pent$ of \cite{GGLS} flexes, by cutting a Bricard octahedron of
+the first type along a symmetric quadrilateral and twisting, and constructs a different embedded flexible
+polyhedron with $8$ vertices and $12$ faces, with a larger range of motion. Other recent constructions of embedded
+flexible polyhedra are in He and Guest \cite{HG} and Atlason and Guest \cite{AG}. We have not found Problem~3
+of \cite{AV24}, or the question whether all diagonals change, discussed in \cite{GGLS,GGLSsupp}, in the later
+paper \cite{AV25} of Alexandrov and Volokitin, or in \cite{Atl,AG,HG}; we have not searched the literature
+beyond these. Alexandrov and Volokitin also cite an unpublished graduate thesis of Zaslavskij \cite{Zas} (Moscow
+State University, 2019) whose title is \emph{Diagonals of flexible polyhedra}; according to \cite{AV24} it
+constructs their $26$-vertex polyhedron in order to answer Problem~1. We have not been able to read it.
+Alexandrov and Volokitin had it when they finished \cite{AV24}, and they still posed Problem~3 as open.
+
+\subsection*{How this proof was found}
+The observation, the computations and most of the text were produced by the AI system Claude
+(Anthropic), working under the author's direction. No human mathematician has reviewed this paper.
+
+\subsection*{Computations}
+Numbers stated as exact are computed in rational arithmetic by two independent programs (one with SymPy,
+one with exact dual numbers over Python fractions), which print the same values; the exact test for
+self-intersections (Remark~\ref{rem:checks}) is in the first. A third program, written separately during an
+AI review of the first version, recomputes them by another route (Remark~\ref{rem:checks}). Programs, outputs,
+and a table that gives for each number of this paper the program and output that print it: \codeurl.
+
+\section{The polyhedron}\label{sec:poly}
+
+We recall the construction of \cite[Section~4]{GGLS}. For parameters $(t,a,x_3,y_3,z_3,\mu)\in\R^6$ put
+$c=\frac{t^2-1}{t^2+1}$ and $s=\frac{2t}{t^2+1}$, let $\sigma_1(x,y,z)=(x,-y,-z)$ and
+$\sigma_2(x,y,z)=(cx+sy,\,sx-cy,\,-z)$ (half-turns about the $x$-axis and about a line in the $xy$-plane), and set
+\[
+p_\T=(0,0,a),\quad p_\B=(0,0,-a),\quad p_3=(x_3,y_3,z_3),\quad p_1=\sigma_1(p_3),
+\]
+\[
+p_5=\sigma_2(p_3),\qquad p_0=\mu p_1+(1-\mu)p_5,\qquad p_2=\sigma_1(p_0),\qquad p_4=\sigma_2(p_0).
+\]
+The bipyramid $\Pent$ has the ten faces $\{\T,i,i+1\}$, $\{\B,i,i+1\}$ ($i=1,\dots,5$, indices mod $5$).
+The polyhedron $\Sub$ is obtained by removing the face $\{\B,1,2\}$ and adding a vertex $\N$ with the faces
+$\{\N,\B,1\}$, $\{\N,1,2\}$, $\{\N,\B,2\}$, where \cite[Theorem~4.6]{GGLS}
+\[
+p_\N=p_1-\tfrac{9}{10}(p_2-p_1)+3(p_\B-p_1)+\tfrac35\,(p_2-p_1)\times(p_\B-p_1).
+\]
+$\Sub$ is a triangulated sphere with $8$ vertices, $18$ edges and $12$ faces. Its $28-18=10$ diagonals are
+$\{1,3\}$, $\{1,4\}$, $\{2,4\}$, $\{2,5\}$, $\{3,5\}$, $\{\T,\B\}$, $\{\N,3\}$, $\{\N,4\}$, $\{\N,5\}$, $\{\N,\T\}$.
+The initial realization of \cite[Lemma~4.5, Theorem~4.6]{GGLS} has parameters
+\[
+P_0=(t,a,x_3,y_3,z_3,\mu)=\bigl(-\tfrac58,\,1,\,\tfrac{15}{7},\,\tfrac{11}{4},\,\tfrac52,\,\tfrac27\bigr),
+\]
+which gives $p_\T=(0,0,1)$, $p_\B=(0,0,-1)$ and
+\[
+\begin{aligned}
+p_1&=\bigl(\tfrac{15}{7},-\tfrac{11}{4},-\tfrac52\bigr), &
+p_2&=\bigl(-\tfrac{7955}{4361},\tfrac{22691}{17444},\tfrac52\bigr),\\
+p_3&=\bigl(\tfrac{15}{7},\tfrac{11}{4},\tfrac52\bigr), &
+p_4&=\bigl(\tfrac{8585}{4361},\tfrac{18659}{17444},\tfrac52\bigr),\\
+p_5&=\bigl(-\tfrac{2125}{623},-\tfrac{1797}{2492},-\tfrac52\bigr), &
+p_\N&=\bigl(-\tfrac{231993}{43610},-\tfrac{87569}{87220},-\tfrac{117143}{30527}\bigr).
+\end{aligned}
+\]
+
+\subsection*{The flex}
+Let $F\colon\R^6\to\R^{15}$ send the parameters to the squared lengths of the $15$ edges of $\Pent$. In the
+proof of \cite[Theorem~4.6]{GGLS} the authors give the flex as a curve
+$a\mapsto p(a)=(t(a),a,x_3(a),y_3(a),z_3(a),\tfrac27)$ with $p(1)=P_0$ and $F(p(a))=F(P_0)$:
+\[
+t=-\frac{\sqrt{9529}\sqrt{A_2}}{76232\,a},\qquad
+x_3=\frac{\sqrt{89}}{623}\sqrt{\frac{C_1-20\sqrt{A_1A_2}}{D}},\qquad
+z_3=\frac{5}{2a},
+\]
+\[
+y_3=\frac{\sqrt{89}}{2492\,a}\sqrt{\frac{320a^2\sqrt{A_1A_2}-C_2}{D}},
+\]
+where (we write $D$ for the polynomial called $B$ in \cite{GGLS})
+\[
+\begin{aligned}
+A_1&=-2029832431225781\,a^4+3583108625879406\,a^2-1376807431326600,\\
+A_2&=-69776\,a^4+744101\,a^2-436100,\qquad D=-3419024\,a^4+41949653\,a^2-21368900,\\
+C_1&=14910363664\,a^6-192762292317\,a^4+1211236673778\,a^2-560045725400,\\
+C_2&=4472093788624\,a^6-40400312279273\,a^4+38266083804200\,a^2-9318977290000.
+\end{aligned}
+\]
+At $a=1$ every radicand is positive: $A_1A_2=6483769825^2$, $9529A_2=47645^2$,
+$89(C_1-20\sqrt{A_1A_2})/D=1335^2$ and $89(320\sqrt{A_1A_2}-C_2)/D=6853^2$, which return exactly the values
+of $P_0$. Hence $p$ is real-analytic on a neighbourhood of $a=1$. Along $p$ the triangle $p_\B p_1p_2$ keeps its
+side lengths, so it is carried to its initial position by a direct isometry (a congruence of non-degenerate
+triangles in $\R^3$ can always be taken direct); since the formula for $p_\N$ commutes with direct isometries,
+the three edges at $\N$ keep their lengths too. Thus $p(a)$, $a$ near $1$, is a flex of $\Sub$ ($|p_\T p_\B|=2a$
+is not constant).
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\begin{lemma}\label{lem:rank}
+The Jacobian matrix $DF(P_0)$, a $15\times6$ matrix of rationals, has rank $5$. Its kernel is spanned by
+\[
+v=(\dot t,\dot a,\dot x_3,\dot y_3,\dot z_3,\dot\mu)
+=\Bigl(-\tfrac{91581}{95290},\ 1,\ \tfrac{1438349773}{1296753965},\ \tfrac{270965835}{259350793},\ -\tfrac52,\ 0\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Exact Gaussian elimination over $\mathbb{Q}$ (both programs).
+\end{proof}
+
+\begin{lemma}\label{lem:tangent}
+$p'(1)=v$. Moreover, near $P_0$ the level set $\{F=F(P_0)\}$ is a smooth curve, and it coincides with the
+image of $p$.
+\end{lemma}
+
+\begin{proof}
+Differentiating $F(p(a))=F(P_0)$ at $a=1$ gives $DF(P_0)\,p'(1)=0$, so $p'(1)$ is a multiple of $v$ by
+Lemma~\ref{lem:rank}; the $a$-component of $p'(1)$ is $1$, as is that of $v$. For the second statement,
+choose $5$ of the $15$ components of $F$ whose gradients at $P_0$ are independent; by the implicit function
+theorem their common level set through $P_0$ is, near $P_0$, a smooth curve $C$ with tangent $v$. The level
+set of $F$ lies in $C$ and contains $p(a)$ for $a$ near $1$; since $p$ is injective (its $a$-coordinate is $a$)
+with $p'(1)\neq0$, it covers a neighbourhood of $P_0$ in $C$.
+\end{proof}
+
+Only the first statement of Lemma~\ref{lem:tangent} is used in the proof of Theorem~\ref{thm:main}.
+The derivatives below do not depend on how the flex of \cite{GGLS} is written: at $P_0$ the $18\times24$
+rigidity matrix of $\Sub$ (one row for each edge, in the $24$ vertex coordinates) has rank $17$, so modulo the
+$6$-dimensional space of trivial infinitesimal motions the infinitesimal flexes of $\Sub$ at $P_0$ form a space of
+dimension exactly $1$, and the ratios of the derivatives in Table~\ref{tab:derivs} are determined by the coordinates
+of $P_0$ alone (Remark~\ref{rem:checks}(d)).
+
+\begin{proposition}\label{prop:derivs}
+For each diagonal $\{u,w\}$ of $\Sub$, the derivative of $|p_u-p_w|^2$ in the direction $v$ at $P_0$ is the
+nonzero rational number in Table~\ref{tab:derivs}.
+\end{proposition}
+
+\begin{proof}
+Exact computation (both programs). The same computation gives derivative $0$ for all $18$ edges of $\Sub$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+diagonal & $|p_u-p_w|^2$ at $P_0$ & derivative along $v$ & $\approx$\\
+\midrule
+$\{1,3\}$ & $221/4$ & $-7006291280/259350793$ & $-27.015$\\
+$\{1,4\}$ & $33865525/854756$ & $-9137969008/259350793$ & $-35.234$\\
+$\{2,4\}$ & $274587664/19018321$ & $983040/55447$ & $17.729$\\
+$\{2,5\}$ & $2404370925/76073284$ & $-22551935334288/2054317631353$ & $-10.978$\\
+$\{3,5\}$ & $1184325/17444$ & $2802516512/259350793$ & $10.806$\\
+$\{\T,\B\}$ & $4$ & $8$ & $8.000$\\
+$\{\N,3\}$ & $5122860000241/46594886450$ & $59266560692996/2328588722915$ & $25.452$\\
+$\{\N,4\}$ & $4546800175201/46594886450$ & $242019022491710588/17615773688851975$ & $13.739$\\
+$\{\N,5\}$ & $513670477307/93189772900$ & $5403207822694092/2516539098407425$ & $2.147$\\
+$\{\N,\T\}$ & $19647187119893/372759091600$ & $198445122816/20771333975$ & $9.554$\\
+\bottomrule
+\end{tabular}
+\caption{The ten diagonals of $\Sub$: squared length at $P_0$ and its derivative along $v$, that is,
+$\frac{d}{da}|p_u(a)-p_w(a)|^2$ at $a=1$ (Lemma~\ref{lem:tangent}).}
+\label{tab:derivs}
+\end{table}
+
+\begin{lemma}\label{lem:open}
+Let $K$ be a finite $2$-dimensional simplicial complex in which every vertex and edge lies in a face. Among
+realizations of $K$ in $\R^3$ with all faces non-degenerate, those without self-intersections form an open set.
+\end{lemma}
+
+\begin{proof}
+Such a realization is injective if and only if, for every two distinct faces $\sigma,\tau$, the images meet
+exactly in the image of $\sigma\cap\tau$. We show that each failure set is closed. If $\sigma\cap\tau=\emptyset$,
+failure means that two compact triangles meet, a closed condition. If $\sigma\cap\tau=\{u,w\}$ with opposite
+vertices $A$, $A'$, failure means that $A,A',u,w$ are coplanar with $A,A'$ strictly on the same side of the line
+$uw$; a limit of such configurations with non-degenerate faces is of the same kind. If $\sigma\cap\tau=\{u\}$,
+the two triangles meet only at $u$ if and only if the closed convex cones at $u$ spanned by their edges meet
+only in $0$; failure means that the two cones contain a common unit vector, and by compactness of the sphere and
+continuity of the (pointed) cones this is a closed condition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:tangent} and Proposition~\ref{prop:derivs}, for each diagonal $\{u,w\}$ the function
+$a\mapsto|p_u(a)-p_w(a)|^2$ has nonzero derivative at $a=1$, hence is strictly monotone on an interval
+$(1-\delta,1+\delta)$; with finitely many diagonals one $\delta>0$ serves for all of them. The realization at
+$a=1$ has no self-intersections \cite[Theorem~4.6]{GGLS} (we also re-checked this exactly, Remark~\ref{rem:checks}),
+so by Lemma~\ref{lem:open} and continuity of $p$ we may shrink $\delta$ so that $p(a)$ has no self-intersections
+for $|a-1|<\delta$. Then $\{p(a)\}_{a\in[1,1+\delta)}$ is a flex of $\Sub$, a polyhedron without boundary and
+without self-intersections, during which every diagonal changes length.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Problems~1 and~2]\label{rem:deg3}
+In \cite{AV24}, Problem~1 asks for an embedded flexible polyhedron without boundary all of whose dihedral angles
+change, and Problem~2 asks the same for a one-parametric one; Problem~1 is answered there. The authors remark
+that a small diagonal $AB$ (with $A,B$ on two adjacent faces) is constant if and only if the dihedral angle at the
+common edge is constant, and therefore call Problem~3 a generalization of Problem~1. This needs a small diagonal at every edge, i.e.\
+the two vertices opposite an edge must not be adjacent. It fails for every edge at a vertex of degree~$3$, as for
+the edges $\N\B$, $\N1$, $\N2$ of $\Sub$: the four vertices $\N,\B,1,2$ are pairwise joined by edges, so the two
+vertices opposite each of these edges are adjacent, the tetrahedron spanned by $\N,\B,1,2$ is rigid, and the
+dihedral angles of $\Sub$ at these three edges stay constant. Thus $\Sub$ answers Problem~3 but not Problems~1 or~2. Each of the other $15$ edges has a small diagonal
+(all diagonals except $\{\N,4\}$ occur), so by Theorem~\ref{thm:main} its dihedral angle changes.
+\end{remark}
+
+\begin{remark}[Independent checks]\label{rem:checks}
+(a) The two programs agree on every exact number in Lemma~\ref{lem:rank} and Table~\ref{tab:derivs}.
+(b) With $p(a)$ evaluated in $60$-digit arithmetic, the $18$ squared edge lengths at $a=1.002$ and $a=1$ differ
+by less than $10^{-59}$, and difference quotients of the squared diagonal lengths at $a=1$ agree with
+Table~\ref{tab:derivs} to $15$ digits. (c) An exact test of all pairs of faces at $P_0$ (separating axes,
+cone and side tests, in rational arithmetic) finds for $\Pent$ exactly the three intersecting pairs of
+\cite[Lemma~4.5]{GGLS}, all involving $\{\B,1,2\}$, and for $\Sub$ none.
+(d) The third program (standard library only, written without reading the first two) builds $p_2,p_4$ from the closed formulas
+of \cite[Section~4]{GGLS} rather than from $\sigma_1,\sigma_2$, and obtains the infinitesimal flex from the kernel of
+the rigidity matrix of $\Sub$ instead of the parameter Jacobian. At $P_0$ it finds rank $17$ and a $7$-dimensional
+kernel, of which the trivial motions span $6$ dimensions; normalized by
+$\frac{d}{da}|p_\T p_\B|^2=8$, its derivatives of the $10$ squared diagonal lengths are those of
+Table~\ref{tab:derivs} and those of the $18$ edges are $0$. Its own exact intersection test agrees with (c), and a
+short script of the same review gives again the rank and the kernel vector $v$ of Lemma~\ref{lem:rank}.
+\end{remark}
+
+\begin{remark}[How far the flex goes; numerical, not a proof]\label{rem:range}
+Sampling $p(a)$ with $60$-digit arithmetic and bisecting, $\Sub$ stays free of self-intersections for
+$a\in(0.94658,\,1.03197)$ on the branch through $a=1$, in line with the remark in \cite{GGLS} that the mobility
+is very limited. The different $8$-vertex example of Atlason \cite{Atl} moves over a larger range; we have not
+checked whether it also answers Problem~3. Between $a=0.9466$ and $a=1.0319$ the diagonals change visibly, for example
+$|p_2p_4|$ from $3.651$ to $3.867$ and $|p_1p_4|$ from $6.427$ to $6.196$; the smallest change is that of
+$|p_\N p_5|$, from $2.321$ to $2.356$.
+\end{remark}
+
+\subsection*{Acknowledgments}
+This work was carried out with the AI system Claude (Anthropic), which produced the observation, the
+computations and most of the text. The author takes full responsibility for the content. The polyhedron, its
+flex and the parametrization used here are due to M.~Gallet, G.~Grasegger, J.~Legersk\'y and J.~Schicho
+\cite{GGLS,GGLSsupp}; the question is due to V.~A.~Alexandrov and E.~P.~Volokitin \cite{AV24}.
+
+\begin{thebibliography}{9}
+\bibitem{AV24} V.~A.~Alexandrov and E.~P.~Volokitin, \emph{An embedded flexible polyhedron with nonconstant
+  dihedral angles}, Sib.\ Math.\ J.\ \textbf{65} (2024), no.~6, 1259--1280,
+  \href{https://doi.org/10.1134/S003744662406003X}{doi:10.1134/S003744662406003X}; Russian original:
+  Sibirsk.\ Mat.\ Zh.\ \textbf{65} (2024), no.~6, 1076--1101,
+  \href{https://doi.org/10.33048/smzh.2024.65.603}{doi:10.33048/smzh.2024.65.603}. English version on arXiv:
+  \emph{A flexible polyhedron without self-intersections in Euclidean $3$-space, all of whose dihedral angles
+  change during a flex}, arXiv:2406.14147v2, 2024.
+\bibitem{AV25} V.~Alexandrov and E.~Volokitin, \emph{Steffen's flexible polyhedron is embedded. A proof via
+  symbolic computations}, arXiv:2508.02392v1, 2025.
+\bibitem{Atl} E.~Atlason, \emph{Cutting along a symmetric quadrilateral to construct an embedded flexible
+  dodecahedron}, Discrete Comput.\ Geom.\ \textbf{76} (2026), no.~4, 2774--2784,
+  \href{https://doi.org/10.1007/s00454-026-00883-1}{doi:10.1007/s00454-026-00883-1}; arXiv:2510.06897v2.
+\bibitem{AG} E.~Atlason and S.~Guest, \emph{Constructing flexible polyhedra by twinning}, arXiv:2510.05280v1, 2025.
+\bibitem{GGLS} M.~Gallet, G.~Grasegger, J.~Legersk\'y and J.~Schicho, \emph{Pentagonal bipyramids lead to the
+  smallest flexible embedded polyhedron}, arXiv:2410.13811v1, 2024.
+\bibitem{GGLSsupp} M.~Gallet, G.~Grasegger, J.~Legersk\'y and J.~Schicho, \emph{Supplementary material for
+  ``Pentagonal bipyramids lead to the smallest flexible embedded polyhedron''}, 2024,
+  \href{https://doi.org/10.5281/zenodo.12681110}{doi:10.5281/zenodo.12681110}.
+\bibitem{HG} Z.~He and S.~D.~Guest, \emph{A new method for generalizing non-self-intersecting flexible polyhedra},
+  arXiv:2505.05629v2, 2025.
+\bibitem{Zas} O.~A.~Zaslavskij, \emph{Diagonals of flexible polyhedra}, graduate work (in Russian), Lomonosov
+  Moscow State University, 2019; unpublished, cited as [14] in \cite{AV24}.
+\end{thebibliography}
+
+\end{document}
