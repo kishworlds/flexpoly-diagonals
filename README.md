@@ -15,6 +15,7 @@ smallest flexible embedded polyhedron*, [arXiv:2410.13811v1](https://arxiv.org/a
 only the connection with Problem 3 and the verification.
 
 - Author: Kish.
+- Hexagon record: [hexagon:2612.00477v1](https://hexagonmath.org/2612.00477v1)
 - Paper: [`paper/flexpoly-diagonals.pdf`](paper/flexpoly-diagonals.pdf) (TeX source:
   [`paper/flexpoly-diagonals.tex`](paper/flexpoly-diagonals.tex))
 - Which program gives which number of the paper: [`numbers.md`](numbers.md)
